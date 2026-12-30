@@ -1,6 +1,6 @@
 # Rick
 
-**Software engineer, AI platform.** I build the model and agent layer that a large engineering organization ships its AI products on
+**Software engineer, AI platform.** I own an AI application platform end to end, from the model gateway up to the agents that ship on it
 
 ![Python](https://img.shields.io/badge/Python-1f2328?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-1f2328?style=flat-square&logo=typescript&logoColor=white)
@@ -10,22 +10,26 @@
 
 ## Overview
 
-My scope starts at the gateway every request passes through and ends at the agent a business user actually talks to. In between sit the services that turn a handful of vendor APIs into something an organization can build on: a model catalog with keys, quotas and pricing; the tooling teams use to build and wire up agents; the evaluation that tells them whether a change made things better; and the permissions, tracing and cost accounting that keep all of it accountable
+I own the AI application platform that an engineering organization builds its AI products on, so my work follows the whole path a team walks: get model access, build an agent, give it tools, prove it works, ship it, and keep it healthy and affordable in production
 
-Most of this is product and operations as much as code. A team should be able to find a model, get access, build an agent, measure it and ship it without waiting on me. The hard parts are the ones nobody demos: failover across a dozen vendor APIs, budgets and usage records that reconcile with each vendor's invoice, and latency and cost you can still explain once hundreds of applications depend on the platform
+That cuts across the stack rather than one layer of it. A model gateway that every request passes through, carrying the keys, quotas and billing underneath it. A skill layer and an MCP platform, so a capability is built once and callable from any agent. An agent building platform to compose and run those agents. An evaluation platform that decides whether a change is allowed to ship. Tracing, monitoring and alerting that answer what happened to a request, which team is spending what, and what broke first
 
-Open source is one part of it. When a project underneath the platform falls short, I fix it upstream instead of carrying a permanent patch, which is how most of the LiteLLM and Dify work below started
+The job is as much product and operations as code. The parts nobody demos carry most of the weight: failover across a dozen vendor APIs, usage records that reconcile with each vendor's invoice, and permissions and audit on every key
+
+Open source is one part of it. When a project underneath the platform falls short, I fix it upstream instead of carrying a permanent patch, which is where the LiteLLM and Dify work below comes from
 
 ## What I work on
 
 | Area | Scope |
 | --- | --- |
-| **Model gateway** | Self-hosted LiteLLM in front of 100+ models from Azure OpenAI, Bedrock, Anthropic, Vertex AI, Volcengine Ark, DashScope and MiniMax. Routing, fallback, session affinity, guardrails |
-| **MaaS** | One governed service instead of a dozen vendor accounts: model catalog, keys and access groups, per-team quotas, price metadata, spend accounting, invoice reconciliation |
-| **Agent building** | Dify and its plugin runtime, an MCP hub that aggregates tools behind a single endpoint, and the retrieval plumbing agents need |
+| **Model gateway and MaaS** | Self-hosted LiteLLM in front of 100+ models from Azure OpenAI, Bedrock, Anthropic, Vertex AI, Volcengine Ark, DashScope and MiniMax. Routing, fallback, session affinity, guardrails, model catalog, keys and access groups, per-team quotas, pricing, spend accounting, invoice reconciliation |
+| **Skills** | Capabilities defined once and shared across teams, so agents call a common contract instead of each rewriting the same integration |
+| **MCP platform** | An MCP hub that aggregates tool servers behind a single endpoint, with per-team access and lifecycle management |
+| **Agent building** | Dify and its plugin runtime: workflows, RAG pipelines and agents, plus the plugin and sandbox path that runs them |
 | **Evaluation** | Comparing models, prompts and agent versions on the same task before a change reaches users, with the traces to explain the difference |
-| **Enterprise foundations** | Auth and tenancy, audit trails, tracing with Langfuse, spend and latency dashboards, and the Kubernetes and GitOps release path underneath |
-| **Business agents** | Designing an AI application for a real workload end to end: model choice, prompt and tool design, workflow, evaluation, rollout |
+| **Tracing** | Per-request traces with Langfuse across the gateway, the agent loop and every tool call |
+| **Monitoring and alerting** | Prometheus and Grafana over gateway and provider health, spend and latency, with alerts on the failure modes that actually page someone |
+| **Business agents** | Designing an AI application for a real workload end to end: model choice, prompt and skill design, workflow, evaluation, rollout |
 
 ## Open source
 
