@@ -1,6 +1,6 @@
 # Rick
 
-**Software engineer building AI infrastructure.** I work on the platform that lets a large engineering organization use LLMs in production
+**Software engineer, AI platform.** I build the model and agent layer that a large engineering organization ships its AI products on
 
 ![Python](https://img.shields.io/badge/Python-1f2328?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-1f2328?style=flat-square&logo=typescript&logoColor=white)
@@ -10,20 +10,22 @@
 
 ## Overview
 
-My work sits between applications and model providers. The model call itself is the easy part. Routing and failover across a dozen vendor APIs, per-team budgets, token accounting that reconciles with what each vendor actually bills, and keeping latency and cost visible once hundreds of applications depend on the platform, that is where the effort goes
+My scope starts at the gateway every request passes through and ends at the agent a business user actually talks to. In between sit the services that turn a handful of vendor APIs into something an organization can build on: a model catalog with keys, quotas and pricing; the tooling teams use to build and wire up agents; the evaluation that tells them whether a change made things better; and the permissions, tracing and cost accounting that keep all of it accountable
 
-I work across that platform end to end, from the gateway and the data model behind it up to the web UI where people find a model, get a key and read their spend. When an open source project underneath falls short, I fix it upstream instead of carrying a permanent patch
+Most of this is product and operations as much as code. A team should be able to find a model, get access, build an agent, measure it and ship it without waiting on me. The hard parts are the ones nobody demos: failover across a dozen vendor APIs, budgets and usage records that reconcile with each vendor's invoice, and latency and cost you can still explain once hundreds of applications depend on the platform
+
+Open source is one part of it. When a project underneath the platform falls short, I fix it upstream instead of carrying a permanent patch, which is how most of the LiteLLM and Dify work below started
 
 ## What I work on
 
 | Area | Scope |
 | --- | --- |
-| **Model gateway** | Self-hosted LiteLLM in front of 100+ models from Azure OpenAI, Bedrock, Anthropic, Vertex AI, Volcengine Ark, DashScope and MiniMax. Routing, fallback, session affinity, budgets, guardrails, spend logs |
-| **Workflow platform** | Dify and its plugin runtime, for teams building RAG pipelines and agents without writing backend services |
-| **Tooling** | An MCP hub that aggregates servers behind a single endpoint |
-| **Observability** | Tracing with Langfuse, spend and latency dashboards, monthly reconciliation against vendor invoices |
-| **Multimodal** | Image and video generation on OpenAI-compatible surfaces |
-| **Delivery** | Kubernetes, ArgoCD GitOps, and release engineering for a fork that ships regularly |
+| **Model gateway** | Self-hosted LiteLLM in front of 100+ models from Azure OpenAI, Bedrock, Anthropic, Vertex AI, Volcengine Ark, DashScope and MiniMax. Routing, fallback, session affinity, guardrails |
+| **MaaS** | One governed service instead of a dozen vendor accounts: model catalog, keys and access groups, per-team quotas, price metadata, spend accounting, invoice reconciliation |
+| **Agent building** | Dify and its plugin runtime, an MCP hub that aggregates tools behind a single endpoint, and the retrieval plumbing agents need |
+| **Evaluation** | Comparing models, prompts and agent versions on the same task before a change reaches users, with the traces to explain the difference |
+| **Enterprise foundations** | Auth and tenancy, audit trails, tracing with Langfuse, spend and latency dashboards, and the Kubernetes and GitOps release path underneath |
+| **Business agents** | Designing an AI application for a real workload end to end: model choice, prompt and tool design, workflow, evaluation, rollout |
 
 ## Open source
 
